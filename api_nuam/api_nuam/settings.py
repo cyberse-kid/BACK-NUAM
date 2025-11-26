@@ -92,10 +92,12 @@ DATABASES = {
         'HOST': os.getenv('DB_HOST'),
         'PORT': os.getenv('DB_PORT'),
         'OPTIONS': {
-            'charset': 'utf8mb4'
+            'charset': 'utf8mb4',
+            'ssl': {'rejectUnauthorized': False},  
         }
     }
 }
+
 
 
 
