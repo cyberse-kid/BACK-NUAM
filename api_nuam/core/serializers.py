@@ -9,9 +9,23 @@ from .models import (
 
 
 class CalificacionesTributariasSerializer(serializers.ModelSerializer):
+    id = serializers.IntegerField(source='id_calificacion', read_only=True)
+
     class Meta:
         model = CalificacionesTributarias
-        fields = '__all__'
+        fields = [
+            'id',
+            'id_calificacion',
+            'instrumento',
+            'tipo_calificacion',
+            'monto_original',
+            'factor_calculado',
+            'fecha_registro',
+            'estado',
+            'usuario_responsable',
+            'observaciones'
+        ]
+
 
 
 class CargasMasivasSerializer(serializers.ModelSerializer):
