@@ -1,4 +1,4 @@
-from rest_framework import viewsets
+from rest_framework import viewsets, filters
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from django.db.models import Count, Max, Q
@@ -16,8 +16,13 @@ from .serializers import (
 class CalificacionesTributariasViewSet(viewsets.ModelViewSet):
     queryset = CalificacionesTributarias.objects.all()
     serializer_class = CalificacionesTributariasSerializer
+    
+    # ✅ AGREGAR BÚSQUEDA Y FILTROS
+    filter_backends = [filters.SearchFilter, filters.OrderingFilter]
+    search_fields = ['instrumento', 'tipo_calificacion', 'estado', 'usuario_responsable']
+    ordering_fields = ['id_calificacion', 'fecha_registro', 'monto_original']
+    ordering = ['-fecha_registro']  # Orden por defecto (más recientes primero)
 
-    # ✅ NUEVO ENDPOINT OPTIMIZADO PARA DASHBOARD
     @action(detail=False, methods=['get'])
     def dashboard_stats(self, request):
         """
